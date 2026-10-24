@@ -301,12 +301,6 @@ for i = 1, 10 do
     hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
 end
 
-hl.config({
-  binds = {
-    window_direction_monitor_fallback = false,
-  },
-})
-
 -- Special workspace (scratchpad)
 hl.bind(mainMod .. " + minus",         hl.dsp.workspace.toggle_special("magic"))
 
@@ -434,15 +428,28 @@ hl.bind(mainMod .. " + SHIFT + Tab", hl.dsp.group.prev()) -- previous window in 
 hl.bind(mainMod .. " + SHIFT + G",   hl.dsp.group.lock()) -- lock group (no new windows auto-join)
 
 hl.config({
+    binds = {
+        movefocus_cycles_groupfirst = true,
+        window_direction_monitor_fallback = false,
+    },
     group = {
+        auto_group = true,
+        insert_after_current = true,
         groupbar = {
             enabled = true,
+            disable_when_only = true,
             font_size = 11,
             gradients = true,
             ["col.active"] = "rgba(89b4faee)",
             ["col.inactive"] = "rgba(45475aee)",
         },
     },
+})
+
+-- Force terminals to start as (or join) a group
+hl.window_rule({
+    match = { class = "^(kitty|Alacritty|foot|org.wezfurlong.wezterm|com.mitchellh.ghostty)$" },
+    group = "set",
 })
 
 hl.window_rule({
