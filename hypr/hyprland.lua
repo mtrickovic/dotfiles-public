@@ -290,8 +290,130 @@ hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
-hl.bind(mainMod .. " + j",         hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + semicolon", hl.dsp.focus({ direction = "right" }))
+
+-- Tiled (non-floating, non-scratchpad) traversal across the whole workspace, i3-style:
+-- step through the tabs of the current group first, then continue into the next
+-- group/window (ordered left→right, then top→bottom), wrapping around at the ends.
+local function collect_tiled_stops(ws)
+    local stops, seen = {}, {}
+    for _, win in ipairs(ws:get_windows()) do
+        if not win.floating then
+            local g = win.group
+            local members, rep, key
+            if g and g.size > 0 then
+                members = g.members
+                rep = g.current or win          -- the visible tab, so its position is accurate
+                key = members[1].address        -- identify a group by its first member
+            else
+                members = { win }
+                rep = win
+                key = win.address
+            end
+            if not seen[key] then
+                seen[key] = true
+                stops[#stops + 1] = { key = key, members = members, rep = rep, x = rep.at.x, y = rep.at.y }
+            end
+        end
+    end
+    table.sort(stops, function(a, b)
+        if a.x ~= b.x then return a.x < b.x end
+        return a.y < b.y
+    end)
+    return stops
+end
+
+local function cycle_tiled(w, forward)
+    local g = w.group
+
+    -- 1) Still room inside the current group: just step the tab.
+    if g and g.size > 1 then
+        local idx = g.current_index
+        if forward and idx < g.size then
+            hl.dispatch(hl.dsp.group.next())
+            return
+        elseif not forward and idx > 1 then
+            hl.dispatch(hl.dsp.group.prev())
+            return
+        end
+    end
+
+    -- 2) At the edge of the group (or not grouped): hop to the neighbouring group/window.
+    local stops = collect_tiled_stops(w.workspace)
+    local n = #stops
+    if n == 0 then return end
+
+    local cur_key = (g and g.size > 0) and g.members[1].address or w.address
+    local cur = 1
+    for i, s in ipairs(stops) do
+        if s.key == cur_key then cur = i; break end
+    end
+
+    local target = forward and stops[(cur % n) + 1] or stops[((cur - 2) % n) + 1]
+
+    hl.dispatch(hl.dsp.focus({ window = "address:" .. target.rep.address }))
+    if #target.members > 1 then
+        -- Entering a group: land on its first tab going right, last tab going left.
+        hl.dispatch(hl.dsp.group.active({ index = forward and 1 or #target.members }))
+    end
+end
+
+-- Cycle group tabs with wrap (works for floating groups too).
+-- Falls back to normal directional focus when not in a group.
+local function cycle_group_or_focus(direction)
+    local w = hl.get_active_window()
+    if not w then return end
+
+    -- Tiled window on a normal workspace: walk the whole workspace, not just one group.
+    if not w.floating and not (w.workspace and w.workspace.special) then
+        cycle_tiled(w, direction == "right")
+        return
+    end
+
+    local before = w.address
+
+    if direction == "left" then
+        hl.dispatch(hl.dsp.group.prev())
+    else
+        hl.dispatch(hl.dsp.group.next())
+    end
+
+    local after = hl.get_active_window()
+    local moved = after and after.address and after.address ~= before
+
+    if moved then
+        return -- successfully moved inside the group
+    end
+
+    -- Did not move: either at the edge of a group, or not in a group.
+    -- Try wrap inside the group first.
+    if direction == "right" then
+        hl.dispatch(hl.dsp.group.active({ index = 1 })) -- first tab
+    else
+        hl.dispatch(hl.dsp.group.active({ index = 50 })) -- clamps to last tab
+    end
+
+    after = hl.get_active_window()
+    moved = after and after.address and after.address ~= before
+
+    if moved then
+        return -- wrapped inside the group
+    end
+
+    -- Not in a multi-window group → normal spatial focus
+    hl.dispatch(hl.dsp.focus({ direction = direction }))
+end
+
+hl.bind(mainMod .. " + j", function()
+    cycle_group_or_focus("left")
+end)
+
+hl.bind(mainMod .. " + semicolon", function()
+    cycle_group_or_focus("right")
+end)
+
+-- Reorder inside current group
+hl.bind(mainMod .. " + SHIFT + j",         hl.dsp.group.move_window({ forward = false }))
+hl.bind(mainMod .. " + SHIFT + semicolon", hl.dsp.group.move_window({ forward = true }))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
