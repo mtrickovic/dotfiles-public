@@ -411,9 +411,42 @@ hl.bind(mainMod .. " + semicolon", function()
     cycle_group_or_focus("right")
 end)
 
--- Reorder inside current group
-hl.bind(mainMod .. " + SHIFT + j",         hl.dsp.group.move_window({ forward = false }))
-hl.bind(mainMod .. " + SHIFT + semicolon", hl.dsp.group.move_window({ forward = true }))
+-- Move the active window: reorder inside its group while there is room, then cross over
+-- into the neighbouring group (or out of the group / past a plain window) at the edge.
+-- Floating and scratchpad windows keep the plain in-group reorder.
+local function move_window_or_cross_group(forward)
+    local w = hl.get_active_window()
+    if not w then return end
+
+    if w.floating or (w.workspace and w.workspace.special) then
+        hl.dispatch(hl.dsp.group.move_window({ forward = forward }))
+        return
+    end
+
+    local g = w.group
+    if g and g.size > 1 then
+        local idx = g.current_index
+        if (forward and idx < g.size) or (not forward and idx > 1) then
+            hl.dispatch(hl.dsp.group.move_window({ forward = forward }))
+            return
+        end
+    end
+
+    -- At the edge of the group (or not grouped): group-aware directional move enters a
+    -- group sitting in that direction, otherwise leaves the group / moves past the window.
+    hl.dispatch(hl.dsp.window.move({ direction = forward and "right" or "left", group_aware = true }))
+end
+
+hl.bind(mainMod .. " + SHIFT + j", function()
+    move_window_or_cross_group(false)
+end)
+
+hl.bind(mainMod .. " + SHIFT + semicolon", function()
+    move_window_or_cross_group(true)
+end)
+
+-- Pull active window out of its group → becomes a normal window beside the group
+hl.bind(mainMod .. " + SHIFT + g", hl.dsp.window.move({ out_of_group = true }))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
