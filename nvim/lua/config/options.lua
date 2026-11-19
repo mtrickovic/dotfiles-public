@@ -30,3 +30,13 @@ opt.backspace = { "indent", "eol", "start" }
 
 -- Light background in GUI clients, dark in the terminal.
 opt.background = vim.fn.has("gui_running") == 1 and "light" or "dark"
+
+opt.termguicolors = true
+opt.winblend = 0
+opt.wildoptions = "pum"
+opt.pumblend = 5
+
+opt.foldmethod = "expr"
+opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+opt.foldenable = false
+opt.foldlevel = 99

@@ -99,3 +99,24 @@ map("i", "<A-j>", "<Esc><cmd>m .+1<CR>==gi", { desc = "Move line down" })
 map("i", "<A-k>", "<Esc><cmd>m .-2<CR>==gi", { desc = "Move line up" })
 map("v", "<A-j>", ":<C-u>'<,'>m '>+1<CR>gv=gv", { desc = "Move selection down" })
 map("v", "<A-k>", ":<C-u>'<,'>m '<-2<CR>gv=gv", { desc = "Move selection up" })
+
+vim.keymap.set("n", "<leader>tt", function()
+  vim.cmd("tabnew")
+  vim.cmd("terminal")
+  vim.cmd("startinsert")
+end, { desc = "Open terminal in new tab" })
+
+vim.keymap.set(
+  "t",
+  "<Esc><Esc>",
+  [[<C-\><C-n>]],
+  { desc = "Exit terminal mode" }
+)
+
+-- Insert-mode abbreviations for symbols that are annoying to type.
+-- LHS must be "full-id", "end-id", or "non-id" or Vim rejects it with E474.
+vim.cmd([[
+  iabbrev chk ✓
+  iabbrev xcr ✗
+  iabbrev emd —
+]])
