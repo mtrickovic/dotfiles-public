@@ -75,8 +75,8 @@ alias c='clear'
 alias h='history'
 alias reload='source ~/.bashrc'
 
-export PATH="$HOME/bin/p4merge/bin:$PATH"
-export PATH="$HOME/bin:$PATH"
+export PATH="$HOME/.local/bin/p4merge/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
 # Oh-My-Posh Theme
 POSH_THEMES_PATH="${HOME}/GH/dotfiles"
