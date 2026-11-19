@@ -65,6 +65,7 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("hypridle")
   hl.exec_cmd("swayosd-server")
   hl.exec_cmd("hyprsunset")
+  hl.exec_cmd("solaar -w hide")
 end)
 
 -------------------------------

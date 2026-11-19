@@ -122,3 +122,4 @@ vulkan-intel
 onnxruntime-cpu
 pipewire-jack
 swayosd
+solaar
