@@ -1,25 +1,31 @@
-font-family = JetBrains Nerd Font
+theme = "Catppuccin Frappe"
+
+font-family = JetBrainsMonoNL Nerd Font Mono
 font-size = 10
-background-opacity = 0.82
+
+desktop-notifications = true
+
+background-opacity = 0.85
 background-blur-radius = 20
 
 # Slowdown mouse scrolling
 mouse-scroll-multiplier = 0.95
 
-
 async-backend = epoll
-
-theme = TokyoNight Night
 
 # --- visual extras ---
 window-padding-x = 14
 window-padding-y = 10
 window-padding-balance = true
 
-cursor-style = bar
+bell-features = no-system
+
+cursor-style = block
 cursor-style-blink = true
 
 unfocused-split-opacity = 0.6
 
 # subtle 1px separation between splits, matches the glass aesthetic
-split-divider-color = "#1a1b26"
+split-divider-color = "#303446"
+
+shell-integration-features = ssh-env,ssh-terminfo
