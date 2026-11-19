@@ -1,9 +1,6 @@
--- Source legacy vimrc
-local vimrc = vim.fn.expand("~/.vimrc")
-
-if vim.uv.fs_stat(vimrc) then
-  vim.cmd.source(vimrc)
-end
+require("config.options")
+require("config.autocmds")
+require("config.keymaps")
 
 -- Colorscheme
 if vim.fn.exists("&termguicolors") == 1
@@ -307,47 +304,13 @@ require("lazy").setup({
     },
   },
   {
-    "akinsho/bufferline.nvim",
-    dependencies = {
-      "nvim-tree/nvim-web-devicons",
-    },
-    config = function()
-      require("bufferline").setup({
-        options = {
-          diagnostics = "nvim_lsp",
-          separator_style = "slant",
-          show_buffer_close_icons = false,
-          show_close_icon = false,
-        },
-      })
-
-      vim.keymap.set(
-        "n",
-        "<S-l>",
-        ":BufferLineCycleNext<CR>",
-        { silent = true }
-      )
-
-      vim.keymap.set(
-        "n",
-        "<S-h>",
-        ":BufferLineCyclePrev<CR>",
-        { silent = true }
-      )
-    end,
-  },
-  {
     "nvim-lualine/lualine.nvim",
     dependencies = {
       "nvim-tree/nvim-web-devicons",
     },
     config = function()
-      require("lualine").setup({
-        options = {
-          theme = "auto",
-          globalstatus = true,
-        },
-      })
+      require("config.lualine").setup()
+      require("config.tabline").setup()
     end,
   },
   {
