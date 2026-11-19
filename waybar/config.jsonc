@@ -2,7 +2,7 @@
   "position": "top",
   "modules-left": ["hyprland/workspaces"],
   "modules-center": ["clock"],
-  "modules-right": ["custom/pomodoro", "hyprland/language", "cpu", "memory", "bluetooth", "network", "pulseaudio", "custom/uptime", "battery"],
+  "modules-right": ["custom/pomodoro", "hyprland/language", "cpu", "memory", "bluetooth", "network", "pulseaudio", "custom/kernel", "custom/uptime", "battery"],
 
   "custom/pomodoro": {
     "format": "<span size='13000' foreground='#fab387'>󱎫 </span>{}",
@@ -87,5 +87,10 @@
       "interval": 60,
       "format": "<span size='13000' foreground='#fab387'>󰅐 </span>{}",
       "tooltip": false
+  },
+  "custom/kernel": {
+      "exec": "~/.local/bin/kernelwatch",
+      "return-type": "json",
+      "interval": 1800
   }
 }

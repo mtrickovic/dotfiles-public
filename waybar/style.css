@@ -68,6 +68,7 @@ button:hover {
 #language,
 #mode,
 #custom-uptime,
+#custom-kernel,
 #scratchpad,
 #custom-pomodoro {
   margin-top: 2px;
@@ -164,4 +165,35 @@ button:hover {
 #memory {
     color: @mauve;
     border-bottom: 2px solid @mauve;
+}
+
+#custom-kernel {
+    color: @overlay0;
+    border-bottom: 2px solid @overlay0;
+}
+
+#custom-kernel.uptodate {
+    color: @green;
+    border-bottom: 2px solid @green;
+}
+
+#custom-kernel.outdated {
+    color: @yellow;
+    border-bottom: 2px solid @yellow;
+}
+
+#custom-kernel.new {
+    background-color: @yellow;
+	color: @crust;
+}
+
+#custom-kernel.stale {
+    color: @overlay0;
+    border-bottom: 2px solid @overlay0;
+	font-style: italic;
+}
+
+#custom-kernel.error {
+    color: @red;
+    border-bottom: 2px solid @red;
 }
