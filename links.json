@@ -21,11 +21,6 @@
       "platform": "windows"
     },
     {
-      "comment": "--- Vim ---",
-      "source": "~/GH/dotfiles/.vimrc",
-      "target": "~/.vimrc"
-    },
-    {
       "comment": "--- Tmux ---",
       "source": "~/GH/dotfiles/tmux/tmux.conf",
       "target": "~/.tmux.conf",
