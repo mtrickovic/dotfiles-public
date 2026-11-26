@@ -5,7 +5,7 @@ return {
     build = "deno task --quiet build:fast",
     config = function()
       require("peek").setup({
-        app = { "chromium" },
+        app = { "firefox" },
         -- automatically open preview on markdown file open
         auto_load = true,
         -- close preview window on buffer delete
