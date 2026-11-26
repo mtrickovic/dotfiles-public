@@ -1,5 +1,20 @@
 return {
-  { "folke/tokyonight.nvim" },
+  {
+    "folke/tokyonight.nvim",
+    lazy = false,
+    priority = 1000,
+    opts = {
+      style = "moon",
+      transparent = true,
+      on_colors = function(colors)
+        colors.bg_statusline = colors.none
+      end,
+    },
+    config = function(_, opts)
+      require("tokyonight").setup(opts)
+      vim.cmd.colorscheme("tokyonight")
+    end,
+  },
   {
     "catppuccin/nvim",
     name = "catppuccin",
@@ -13,7 +28,7 @@ return {
         }
       })
 
-      vim.cmd.colorscheme("catppuccin-frappe")
+      -- vim.cmd.colorscheme("catppuccin-frappe")
     end
   },
   { "rose-pine/neovim", name = "rose-pine" },
