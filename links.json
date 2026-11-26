@@ -115,6 +115,11 @@
       "source": "~/GH/dotfiles/Preferences.sublime-settings",
       "target": "~/AppData/Roaming/Sublime Text/Packages/User/Preferences.sublime-settings",
       "platform": "windows"
+    },
+    {
+      "source": "~/GH/dotfiles/.makepkg.conf",
+      "target": "~/.makepkg.conf",
+      "platform": "linux"
     }
   ]
 }
