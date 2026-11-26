@@ -1,0 +1,42 @@
+{
+  "$schema": "https://aka.ms/winget-packages.schema.2.0.json",
+  "CreationDate": "2026-11-26T16:12:40.702-00:00",
+  "Sources": [
+    {
+      "Packages": [
+        { "PackageIdentifier": "CPUID.HWMonitor" },
+        { "PackageIdentifier": "Git.Git" },
+        { "PackageIdentifier": "Mozilla.Firefox" },
+        { "PackageIdentifier": "SublimeHQ.SublimeMerge.Dev" },
+        { "PackageIdentifier": "SublimeHQ.SublimeText.4.Dev" },
+        { "PackageIdentifier": "VideoLAN.VLC" },
+        { "PackageIdentifier": "GitHub.cli" },
+        { "PackageIdentifier": "KeePassXCTeam.KeePassXC" },
+        { "PackageIdentifier": "Neovim.Neovim" },
+        { "PackageIdentifier": "Alacritty.Alacritty" },
+        { "PackageIdentifier": "Microsoft.VisualStudio.Community" },
+        { "PackageIdentifier": "LLVM.LLVM" },
+        { "PackageIdentifier": "Microsoft.Edge" },
+        { "PackageIdentifier": "Microsoft.PowerShell" },
+        { "PackageIdentifier": "Perforce.P4V" },
+        { "PackageIdentifier": "DenoLand.Deno" },
+        { "PackageIdentifier": "JesseDuffield.lazygit" },
+        { "PackageIdentifier": "junegunn.fzf" },
+        { "PackageIdentifier": "koalaman.shellcheck" },
+        { "PackageIdentifier": "mvdan.shfmt" },
+        { "PackageIdentifier": "tree-sitter.tree-sitter-cli" },
+        { "PackageIdentifier": "yt-dlp.FFmpeg" },
+        { "PackageIdentifier": "yt-dlp.yt-dlp" },
+        { "PackageIdentifier": "Microsoft.WindowsTerminal" },
+        { "PackageIdentifier": "JanDeDobbeleer.OhMyPosh" }
+      ],
+      "SourceDetails": {
+        "Argument": "https://cdn.winget.microsoft.com/cache",
+        "Identifier": "Microsoft.Winget.Source_8wekyb3d8bbwe",
+        "Name": "winget",
+        "Type": "Microsoft.PreIndexed.Package"
+      }
+    }
+  ],
+  "WinGetVersion": "1.29.380"
+}
