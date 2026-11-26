@@ -41,7 +41,7 @@ hl.monitor({
 -- Set programs that you use
 local terminal    = "ghostty"
 local fileManager = "thunar"
-local menu        = "rofi -show drun"
+local menu        = "rofi -show run -sidebar-mode"
 
 
 -------------------
