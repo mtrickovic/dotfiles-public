@@ -1,0 +1,114 @@
+pkgbase=linux-custom
+pkgname=("${pkgbase}" "${pkgbase}-headers")
+pkgver=$(<"${XDG_STATE_HOME:-$HOME/.local/state}/kernelwatch/last") || exit 1
+[[ $pkgver =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || { echo "bad kernel version: $pkgver" >&2; exit 1; }
+_tarball="linux-${pkgver}.tar.xz"
+_baseurl="https://cdn.kernel.org/pub/linux/kernel/v${pkgver%%.*}.x"
+pkgrel=1
+pkgdesc="Custom Linux kernel"
+arch=('x86_64')
+url="https://kernel.org"
+license=('GPL-2.0-only')
+makedepends=(
+  'base-devel'
+  'bc'
+  'cpio'
+  'gettext'
+  'gnupg'
+  'libelf'
+  'pahole'
+  'perl'
+  'python'
+  'tar'
+  'xz'
+  'flex'
+  'bison'
+  'zstd'
+)
+options=('!strip' '!debug')
+source=("${_baseurl}/${_tarball}"
+        "tarball.sigdata::${_baseurl}/linux-${pkgver}.tar.sign"
+        "sha256sums-${pkgver}.txt::${_baseurl}/sha256sums.asc"
+        "defconfig")
+noextract=("${_tarball}")
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'f6ccd860b8de94d03f820ea5cbef6432ba9375e14792befa87a79092c06b19fd')
+
+prepare() {
+  cd "${srcdir}"
+
+  # Private keyring, fetched via WKD (keys come from kernel.org over HTTPS)
+  local gnupghome="${srcdir}/gnupg"
+  mkdir -p -m 700 "${gnupghome}"
+  gpg --homedir "${gnupghome}" --batch --quiet \
+      --auto-key-locate wkd \
+      --locate-keys torvalds@kernel.org gregkh@kernel.org autosigner@kernel.org
+  gpg --homedir "${gnupghome}" --batch \
+      --export torvalds@kernel.org gregkh@kernel.org > "${srcdir}/devkeys.gpg"
+  gpg --homedir "${gnupghome}" --batch \
+      --export autosigner@kernel.org > "${srcdir}/shakeys.gpg"
+
+  # 1. Checksum list must be signed by the autosigner
+  gpgv --keyring "${srcdir}/shakeys.gpg" "sha256sums-${pkgver}.txt" \
+    || { echo "sha256sums signature check failed" >&2; return 1; }
+
+  # 2. Tarball hash must match the verified checksum list
+  local sum
+  sum=$(grep " ${_tarball}\$" "sha256sums-${pkgver}.txt") \
+    || { echo "no checksum entry for ${_tarball}" >&2; return 1; }
+  echo "$sum" | sha256sum -c -
+
+  # 3. Developer signature over the uncompressed tarball
+  xz -cd "${_tarball}" \
+    | gpgv --keyring "${srcdir}/devkeys.gpg" "${srcdir}/tarball.sigdata" - \
+    || { echo "tarball signature check failed" >&2; return 1; }
+
+  bsdtar -xf "${_tarball}"
+
+  cd "linux-${pkgver}"
+  cp "${srcdir}/defconfig" .config
+  make olddefconfig
+}
+
+build() {
+  cd "linux-${pkgver}"
+  make -j"$(nproc)" all
+}
+
+package_linux-custom() {
+  pkgdesc="The ${pkgdesc} kernel and modules"
+  depends=('coreutils' 'initramfs' 'kmod')
+  conflicts=('linux')
+  provides=('linux')
+
+  cd "linux-${pkgver}"
+  local kernver="$(<include/config/kernel.release)"
+  local modulesdir="${pkgdir}/usr/lib/modules/${kernver}"
+
+  install -Dm644 "$(make -s image_name)" "${modulesdir}/vmlinuz"
+  echo "${pkgbase}" | install -Dm644 /dev/stdin "${modulesdir}/pkgbase"
+
+  make INSTALL_MOD_PATH="${pkgdir}/usr" INSTALL_MOD_STRIP=1 modules_install
+  rm -f "${modulesdir}/"{source,build}
+}
+
+package_linux-custom-headers() {
+  pkgdesc="Headers and scripts for building modules for the ${pkgdesc} kernel"
+  depends=('pahole')
+  conflicts=('linux-headers')
+  provides=('linux-headers')
+
+  cd "linux-${pkgver}"
+  local kernver="$(<include/config/kernel.release)"
+  local builddir="${pkgdir}/usr/lib/modules/${kernver}/build"
+
+  install -Dt "${builddir}" -m644 .config Makefile Module.symvers System.map vmlinux
+  install -Dt "${builddir}/kernel" -m644 kernel/Makefile
+  install -Dt "${builddir}/arch/x86" -m644 arch/x86/Makefile
+  cp -t "${builddir}" -a scripts
+
+  cp -t "${builddir}" -a include
+  cp -t "${builddir}/arch/x86" -a arch/x86/include
+  install -Dt "${builddir}/arch/x86/kernel" -m644 arch/x86/kernel/asm-offsets.s
+
+  find . -name 'Kconfig*' -exec install -Dm644 {} "${builddir}/{}" \;
+}
