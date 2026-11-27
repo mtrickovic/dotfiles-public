@@ -42,9 +42,9 @@ keepassxc
 lazygit
 libc++
 libc++abi
-linux
+linux-custom
 linux-firmware-intel
-linux-headers
+linux-custom-headers
 lld
 llvm
 man-db
