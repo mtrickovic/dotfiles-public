@@ -12,7 +12,7 @@
 
 [user]
     # SSH signing key (Linux path)
-    signingkey = ~/.ssh/id_ed25519_signing
+    signingkey = ~/.ssh/id_ed25519_sk_git_signing
 
 [gpg "ssh"]
     allowedSignersFile = ~/.ssh/allowed_signers

@@ -20,7 +20,7 @@
 [user]
     # SSH signing key (Windows path)
     # Note: Use forward slashes even on Windows
-    signingkey = ~/.ssh/id_ed25519_signing
+    signingkey = ~/.ssh/id_ed25519_sk_git_signing
 
 [gpg "ssh"]
     # Allowed signers (Windows path)
