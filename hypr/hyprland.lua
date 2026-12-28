@@ -671,3 +671,9 @@ hl.window_rule({
   match = { title = "iwctl" },
   float = true
 })
+
+hl.window_rule({
+  name = "About Nightly",
+  match = { title = "About Nightly" },
+  float = true
+})
