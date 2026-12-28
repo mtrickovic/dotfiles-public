@@ -67,6 +67,7 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("hyprsunset")
   hl.exec_cmd("solaar -w hide")
   hl.exec_cmd("thunar --daemon")
+  hl.exec_cmd("/usr/lib/bluetooth/obexd --nodetach --auto-accept --root=\"$HOME/Bluetooth-Inbox\"")
 end)
 
 -------------------------------
