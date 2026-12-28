@@ -627,3 +627,47 @@ hl.window_rule({
   no_blur = true,
   move = { "(monitor_w - window_w) / 2", "monitor_h - window_h - 60" },
 })
+
+hl.window_rule({
+  name = "thunar",
+  match = { class = "thunar" },
+  size = { "window_w * 1.8", "window_h * 1.5" },
+  float = true
+})
+
+hl.window_rule({
+  name = "Bluetooth File Transfer",
+  match = { class = "blueman-sendto" },
+  float = true
+})
+
+hl.window_rule({
+  name = "pavucontrol",
+  match = { class = "org.pulseaudio.pavucontrol" },
+  size = { "window_w * 1.8", "window_h * 1.5" },
+  float = true
+})
+
+hl.window_rule({
+  name = "bluetoothctl",
+  match = { title = "bluetoothctl" },
+  float = true
+})
+
+hl.window_rule({
+  name = "btop",
+  match = { title = "btop" },
+  float = true
+})
+
+hl.window_rule({
+  name = "htop",
+  match = { title = "htop" },
+  float = true
+})
+
+hl.window_rule({
+  name = "iwctl",
+  match = { title = "iwctl" },
+  float = true
+})
