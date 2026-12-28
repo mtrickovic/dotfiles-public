@@ -120,6 +120,11 @@
       "source": "~/GH/dotfiles/.makepkg.conf",
       "target": "~/.makepkg.conf",
       "platform": "linux"
+    },
+    {
+      "source": "~/GH/dotfiles/xdg-desktop-portal/hyprland-portals.conf",
+      "target": "~/.config/xdg-desktop-portal/hyprland-portals.conf",
+      "platform": "linux"
     }
   ]
 }
