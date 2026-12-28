@@ -9,6 +9,7 @@ bat
 bc
 blueman
 bluez
+bluez-obex
 bluez-utils
 brightnessctl
 btop
@@ -24,6 +25,7 @@ efibootmgr
 efitools
 eza
 ffmpeg
+ffmpegthumbnailer
 firefox
 ghostty
 git
@@ -88,6 +90,7 @@ ttf-meslo-nerd
 ufw
 unrar
 unzip
+uwsm
 valgrind
 virt-manager
 vlc
@@ -117,6 +120,7 @@ xdg-utils
 satty
 gvfs
 gvfs-mtp
+gvfs-smb
 tumbler
 vulkan-intel
 onnxruntime-cpu
